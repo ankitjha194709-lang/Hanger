@@ -1,0 +1,66 @@
+{
+  "name": "Hanger AI Flight Search",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hanger-search",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "name": "Chat Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "hanger-ai-search"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5000/api/search-fares",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "origin",
+              "value": "={{$json.body.origin}}"
+            },
+            {
+              "name": "destination",
+              "value": "={{$json.body.destination}}"
+            },
+            {
+              "name": "departureDate",
+              "value": "={{$json.body.departureDate}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Backend Search API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Chat Webhook": {
+      "main": [
+        [
+          {
+            "node": "Backend Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

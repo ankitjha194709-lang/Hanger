@@ -1,0 +1,33 @@
+# ── Secrets / environment ─────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Dependencies ──────────────────────────────────────
+node_modules/
+
+# ── Build output ──────────────────────────────────────
+dist/
+build/
+release/
+out/
+
+# ── Logs ──────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+
+# ── OS / editor junk ──────────────────────────────────
+.DS_Store
+desktop.ini
+Thumbs.db
+.idea/
+.vscode/
+
+# ── Runtime user data (auto-created on first run) ────
+backend/data/
+backend/uploads/
+backend/tasks.json
+
+# ── Local experiments ─────────────────────────────────
+scratch/

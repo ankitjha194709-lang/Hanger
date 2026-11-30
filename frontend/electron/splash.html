@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      -webkit-app-region: drag; /* Allows dragging the splash screen */
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Muted is usually required for autoplay, but in Electron we can bypass it, let's keep it safe. We will listen for the ended event. -->
+  <video id="splash-video" src="output.mp4" autoplay muted></video>
+
+  <script>
+    const video = document.getElementById('splash-video');
+    video.addEventListener('ended', () => {
+      // Tell the main process the video has finished
+      if (window.electron && window.electron.closeSplash) {
+        window.electron.closeSplash();
+      }
+    });
+    
+    // Fallback just in case video fails to play or load
+    video.addEventListener('error', () => {
+      if (window.electron && window.electron.closeSplash) {
+        window.electron.closeSplash();
+      }
+    });
+  </script>
+</body>
+</html>

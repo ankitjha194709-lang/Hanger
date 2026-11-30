@@ -1,0 +1,17 @@
+{
+  "SYD": "Australia/Sydney",
+  "MEL": "Australia/Melbourne",
+  "BNE": "Australia/Brisbane",
+  "PER": "Australia/Perth",
+  "AKL": "Pacific/Auckland",
+  "LAX": "America/Los_Angeles",
+  "JFK": "America/New_York",
+  "LHR": "Europe/London",
+  "DEL": "Asia/Kolkata",
+  "BOM": "Asia/Kolkata",
+  "DXB": "Asia/Dubai",
+  "SIN": "Asia/Singapore",
+  "HKG": "Asia/Hong_Kong",
+  "NRT": "Asia/Tokyo",
+  "HND": "Asia/Tokyo"
+}
